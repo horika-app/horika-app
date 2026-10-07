@@ -35,7 +35,7 @@
 <body>
 	<h1>Horika Privacy Policy</h1>
 
-	<p><strong>Last updated:</strong> 2025-10-13</p>
+	<p><strong>Last updated:</strong> 2026-10-07</p>
 
 	<p>This Privacy Policy explains how Horika (the "App") by the developer (me.linjun.Holka) collects, uses, stores,
 		and shares information when you install and use the App. The App is a camera application that provides
@@ -74,10 +74,16 @@
 	<h2>2. What the App collects</h2>
 
 	<ul>
-		<li><strong>Photos you take:</strong> When you capture photos using the App, the resulting image file (HEIC) is
-			written to the photo library. The App may add metadata to saved images (for example: Software/App name, Make/Model
-			fields, a "UserComment" value and IPTC keywords that contain film name and frame number where applicable). This
-			metadata is embedded in the image file saved to your library.</li>
+		<li><strong>Photos you take:</strong> When you capture photos using the App, the resulting image is saved to your
+			photo library in HEIC or JPEG format, depending on your settings. Saved images may include original camera
+			metadata and additional metadata such as the app name, film name, frame number, frame format, lens filter, and
+			Film Lab preset data where applicable. This metadata is embedded in the saved image and may accompany it when
+			you export or share the photo.</li>
+		<li><strong>Film Lab presets:</strong> The App stores custom presets locally, including their name, description,
+			colors, adjustment settings, identifiers, and creation and update dates. When you choose to share a preset,
+			these details are encoded in a share link or QR code. Anyone with the link or QR code can read the preset data;
+			the encoding is not encryption. Opening a web share link sends its URL, including the encoded preset, to the
+			website host as part of the page request.</li>
 		<li><strong>NFC tag payloads:</strong> When you scan an NFC tag with the App's Horika Card feature, the App reads
 			the tag payload (text) and makes it available within the app. The payload is not shared externally by the App
 			unless you explicitly export or share it.</li>
@@ -96,9 +102,7 @@
 		photos. Image metadata is added to saved images to record the film and (optionally) frame number for your
 		convenience and to preserve the analogue-style metadata.</p>
 
-	<p>The App does not share your photos, NFC data, or local usage statistics with third-party analytics services by
-		default. There are no network analytics SDKs detected in the codebase (for example Firebase, Sentry, Mixpanel,
-		etc.).</p>
+	<p>The App does not send your photos, NFC data, or local usage statistics to third-party analytics services.</p>
 
 	<p>The App uses StoreKit to process payments. Transaction verification is performed using StoreKit APIs. Purchase
 		flags are stored locally and not shared externally.</p>
@@ -111,7 +115,7 @@
 
 	<h2>4. Third-party services and SDKs</h2>
 
-	<p>The codebase does not include third-party analytics or tracking SDKs. The App uses Apple's system frameworks
+	<p>The App does not use third-party analytics or tracking SDKs. It uses Apple's system frameworks
 		(AVFoundation, Photos, CoreNFC, StoreKit, CoreImage, etc.). Any communications with Apple's servers (for StoreKit
 		transactions or photo library syncing via iCloud) are governed by Apple's privacy and terms.</p>
 
@@ -120,14 +124,15 @@
 	<p>Photos and their metadata are saved to your device's photo library. To delete those photos, remove them from the
 		Photos app - they are not automatically deleted by uninstalling Horika.</p>
 
-	<p>Local app data (preferences, statistics, purchase flags) are stored on-device. Deleting the App will remove most
+	<p>Local app data (preferences, statistics, Film Lab presets, purchase flags) are stored on-device. Deleting the App
+		will remove most
 		app-local data. Purchase and subscription records are maintained by App Store / StoreKit; if you reinstall,
 		StoreKit restores eligible purchases when appropriate.</p>
 
 	<p>You can manage or cancel auto-renewable memberships in your Apple ID subscription settings. Cancellation takes
 		effect at the end of the current billing period unless Apple states otherwise.</p>
 
-	<h2>6. Your privacy rights (GDPR / CCPA style guidance)</h2>
+	<h2>6. Your privacy rights</h2>
 
 	<ul>
 		<li><strong>Access:</strong> Because Horika does not create user accounts or centralize personal data on servers,

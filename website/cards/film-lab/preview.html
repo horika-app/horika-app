@@ -4,18 +4,21 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="description" content="Preview a Horika Film Lab share and open it in the app.">
+	<meta name="description"
+		content="Explore Film Lab or view a shared preset in Horika. Horika Pro is required to create and import presets.">
 	<meta name="robots" content="noindex, follow">
 	<link rel="canonical" href="https://horika.omitlens.com/cards/film-lab/preview.html">
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="OmitLens">
-	<meta property="og:title" content="Film Lab - Horika">
-	<meta property="og:description" content="Preview a Horika Film Lab share and open it in the app.">
+	<meta property="og:title" content="Film Lab — Horika">
+	<meta property="og:description"
+		content="Explore Film Lab or view a shared preset in Horika. Horika Pro is required to create and import presets.">
 	<meta property="og:url" content="https://horika.omitlens.com/cards/film-lab/preview.html">
 	<meta property="og:image" content="https://horika.omitlens.com/images/horika.avif">
 	<meta name="twitter:card" content="summary_large_image">
-	<meta name="twitter:title" content="Film Lab - Horika">
-	<meta name="twitter:description" content="Preview and open a shared Film Lab profile in Horika.">
+	<meta name="twitter:title" content="Film Lab — Horika">
+	<meta name="twitter:description"
+		content="Explore Film Lab or view a shared preset in Horika. Horika Pro is required to create and import presets.">
 	<meta name="twitter:image" content="https://horika.omitlens.com/images/horika.avif">
 	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 	<script type="application/ld+json">
@@ -44,8 +47,13 @@
 		]
 	}
 	</script>
-	<title>Film Lab - Horika</title>
-	<link rel="stylesheet" href="style.css">
+	<title>Film Lab — Horika</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link
+		href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+		rel="stylesheet">
+	<link rel="stylesheet" href="style.css?v=4">
 </head>
 
 <body>
@@ -54,31 +62,36 @@
 	</nav>
 
 	<main class="page-wrap">
+		<header class="page-header">
+			<p class="eyebrow">HORIKA / FILM LAB</p>
+			<h1 id="preview-title">Shared Film Lab preset</h1>
+		</header>
 
-		<section class="card-shell" aria-label="Horika Card">
+		<section class="card-shell" aria-label="Shared Horika Film Lab preset">
 			<div class="card-title-group">
-				<h2 id="preset-name">Horika Film</h2>
-				<p id="preset-description">A shared Film Lab profile.</p>
+				<h2 id="preset-name">Film Lab preset</h2>
+				<p id="preset-description">A custom film preset for Horika.</p>
 			</div>
 
 			<div class="qr-badge" aria-label="QR code for opening in Horika">
 				<div id="qr-canvas"></div>
 			</div>
 
-			<p class="card-footer">Scan the QR code or tap Open in Horika.</p>
+			<p class="card-footer">Importing this preset requires Horika Pro.</p>
 		</section>
 
 		<section class="actions" aria-label="Film Lab share actions">
 			<a id="open-in-app" href="horika://film-lab/" target="_blank" rel="noopener" class="action-button">Open in
 				Horika</a>
-			<button id="copy-link" class="secondary-button" type="button">Copy App Link</button>
+			<button id="copy-link" class="secondary-button" type="button">Copy Share Link</button>
 			<p id="status-message" class="status-message" role="status" aria-live="polite"></p>
 		</section>
 
 		<section id="blank-state-panel" class="blank-state-panel" hidden aria-label="Film Lab feature introduction">
-			<p class="blank-state-body">Film Lab lets you craft custom films — tuning grain, color, halation, and more — then
-				share them with anyone.</p>
-			<p class="blank-state-hint">Download Horika and try to create your own Film.</p>
+			<h2 class="blank-state-heading">Create your own film preset</h2>
+			<p class="blank-state-body">Tune tone, color, contrast, grain, and softness in Horika. Save the look for your next
+				shot, or share the preset with a friend.</p>
+			<p class="blank-state-hint">Horika Pro is required to create and import presets.</p>
 		</section>
 
 		<section class="app-store-section">
@@ -92,12 +105,12 @@
 						alt="Download on the App Store" width="200" height="60">
 				</a>
 			</p>
-			<p class="app-info">Free • Offers In-App Purchases • iPhone</p>
+			<p class="app-info">Free to download · Offers In-App Purchases · iPhone</p>
 		</section>
 	</main>
 
 	<script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.9.2/lib/qr-code-styling.js"></script>
-	<script src="preview.js"></script>
+	<script src="preview.js?v=3"></script>
 </body>
 
 </html>

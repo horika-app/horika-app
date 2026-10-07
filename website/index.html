@@ -5,37 +5,31 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="robots" content="index, follow">
-	<meta name="theme-color" content="#0a0e12">
-	<title>Horika — Recreate film camera ritual</title>
+	<meta name="theme-color" content="#f5e9e8">
+	<title>Horika — A film camera for iPhone</title>
 	<meta name="description"
-		content="Horika: A film camera app that brings the joy of analog photography to your iPhone. Experience ritual, randomness, and character in every shot.">
+		content="A film camera for iPhone with distinctive film looks, manual film advance, and custom Film Lab presets. Discover Horika.">
 	<link rel="canonical" href="https://horika.omitlens.com/">
-
-	<!-- Open Graph -->
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="OmitLens">
-	<meta property="og:title" content="Horika — Recreate film camera ritual">
+	<meta property="og:title" content="Horika — A film camera for iPhone">
 	<meta property="og:description"
-		content="Horika: A film camera app that brings the joy of analog photography to your iPhone. Experience ritual, randomness, and character in every shot.">
+		content="A film camera for iPhone with distinctive film looks, manual film advance, and custom Film Lab presets.">
 	<meta property="og:url" content="https://horika.omitlens.com/">
 	<meta property="og:image" content="https://horika.omitlens.com/images/horika.avif">
-	<meta property="og:image:width" content="1200">
-	<meta property="og:image:height" content="630">
-
-	<!-- Twitter Card -->
+	<meta property="og:image:width" content="1024">
+	<meta property="og:image:height" content="1024">
 	<meta name="twitter:card" content="summary_large_image">
-	<meta name="twitter:title" content="Horika — Recreate film camera ritual">
+	<meta name="twitter:title" content="Horika — A film camera for iPhone">
 	<meta name="twitter:description"
-		content="A film camera app that brings the joy of analog photography to your iPhone.">
+		content="A film camera for iPhone with distinctive film looks, manual film advance, and custom Film Lab presets.">
 	<meta name="twitter:image" content="https://horika.omitlens.com/images/horika.avif">
-
-	<!-- Schema markup -->
 	<script type="application/ld+json">
 	{
 		"@context": "https://schema.org",
 		"@type": "SoftwareApplication",
 		"name": "Horika",
-		"description": "A film camera app that brings the joy of analog photography to your iPhone.",
+		"description": "A film camera for iPhone with distinctive film looks, manual film advance, and custom Film Lab presets.",
 		"url": "https://horika.omitlens.com/",
 		"applicationCategory": "Photography",
 		"offers": {
@@ -46,139 +40,145 @@
 		"image": "https://horika.omitlens.com/images/horika.avif"
 	}
 	</script>
-
-	<link rel="stylesheet" href="style.css">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link
+		href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+		rel="stylesheet">
+	<link rel="stylesheet" href="style.css?v=6">
 </head>
 
 <body>
+	<header class="site-header">
+		<a class="brand" href="index.html" aria-label="Horika home">
+			<img src="images/horika.avif" alt="" width="48" height="48">
+			<span>HORIKA</span>
+		</a>
+		<nav class="site-nav" aria-label="Main navigation">
+			<a href="#ritual">The ritual</a>
+			<a href="#films">Films</a>
+			<a href="#film-lab">Film Lab</a>
+			<a href="cards/">Cards</a>
+		</nav>
+		<a class="header-cta" href="https://apps.apple.com/us/app/horika/id6746124840" target="_blank" rel="noopener">Get
+			Horika <span aria-hidden="true">↗</span></a>
+	</header>
+
 	<main>
-		<!-- Hero Section -->
-		<section class="hero">
-			<div class="hero-container">
-				<div class="hero-icon">
-					<img src="images/horika.avif" alt="Horika App Icon" class="app-icon">
-				</div>
-				<div class="hero-content">
-					<h1 class="hero-title">A film ritual in your pocket</h1>
-					<p class="hero-subtitle">Recreating the imperfect beauty of analog photography, one uncertain shutter press at
-						a time.</p>
-				</div>
+		<section class="landing-hero" aria-labelledby="hero-title">
+			<p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> A little more feeling in every frame</p>
+			<h1 id="hero-title">Make room for<br><em>the accidental.</em></h1>
+			<p class="hero-copy">Horika brings the pace and personality of a film camera to iPhone. Choose a roll, wind to the
+				next frame, and let the light surprise you.</p>
+			<a class="primary-cta" href="https://apps.apple.com/us/app/horika/id6746124840" target="_blank" rel="noopener">
+				<span>Download on the App Store</span><span class="cta-arrow" aria-hidden="true">↗</span>
+			</a>
+			<figure class="hero-print">
+				<img src="images/botan-sample.jpg"
+					alt="A Botan film frame of a rain-speckled pink flower, rendered with Horika's film border" width="1000"
+					height="1074" fetchpriority="high">
+				<figcaption><span>BOTAN · FRAME 01</span><span>A sample made in Horika</span></figcaption>
+			</figure>
+			<a class="scroll-cue" href="#ritual"><span aria-hidden="true">↓</span> Take your time</a>
+		</section>
+
+		<section class="ritual-section" id="ritual" aria-labelledby="ritual-title">
+			<div class="section-heading">
+				<p class="eyebrow">01 / The camera</p>
+				<h2 id="ritual-title">A small ritual.<br><em>A different kind of seeing.</em></h2>
+			</div>
+			<div class="ritual-body">
+				<p class="section-lede">This isn't about getting the perfect shot. It's about enjoying the few seconds before
+					it: setting the frame, winding the film, and pressing the shutter with intention.</p>
+				<ol class="ritual-steps">
+					<li><span>01</span>
+						<div>
+							<h3>Choose your roll</h3>
+							<p>17 built-in films, including seasonal and hidden discoveries.</p>
+						</div>
+					</li>
+					<li><span>02</span>
+						<div>
+							<h3>Wind to the next frame</h3>
+							<p>Advance film with your thumb and make each exposure count.</p>
+						</div>
+					</li>
+					<li><span>03</span>
+						<div>
+							<h3>See the finished frame</h3>
+							<p>Grain, color shifts, and occasional light leaks keep a little uncertainty in the picture.</p>
+						</div>
+					</li>
+				</ol>
 			</div>
 		</section>
 
-		<!-- Core Philosophy -->
-		<section class="philosophy">
-			<div class="container">
-				<p class="philosophy-text">
-					Horika is not just a filter app. It rebuilds the <strong>tactile shooting experience</strong> of a film
-					camera:
-					the feel of advancing film with your finger, the moment the shutter fires, and the small uncertainty
-					that comes with analog ritual.
-				</p>
-				<p class="philosophy-text">
-					Every shot may bring light leaks, grain, color shifts, or blur. These are not bugs—they are
-					<strong>character</strong>.
-				</p>
-			</div>
-		</section>
-
-		<!-- CTA Section -->
-		<section class="cta-section">
-			<div class="container">
-				<div class="cta-content">
-					<h2 class="cta-title">Download Horika</h2>
-					<p class="cta-subtitle">Available now on the App Store. Free with optional in-app purchases.</p>
-					<a href="https://apps.apple.com/us/app/horika/id6746124840" class="app-store-link" target="_blank"
-						rel="noopener">
-						<img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
-							alt="Download on the App Store" class="app-store-badge">
-					</a>
+		<section class="films-section" id="films" aria-labelledby="films-title">
+			<div class="films-copy">
+				<p class="eyebrow">02 / The film</p>
+				<h2 id="films-title">Sixteen ways<br><em>to meet the light.</em></h2>
+				<p>Explore Normal, Pro, Rare, and Seasonal films. Seasonal films appear throughout the year; hidden films can
+					be discovered or added through Horika Cards. Pro films require Horika Pro.</p>
+				<div class="format-list" aria-label="Available frame formats">
+					<span>6×6</span><span>6×4.5</span><span>6×9</span><span>6×12</span>
 				</div>
+				<a class="text-link" href="cards/">Explore Horika Cards <span aria-hidden="true">↗</span></a>
+			</div>
+			<figure class="film-print">
+				<img src="images/pingtan.avif" alt="A blue painted fish mural on a container, photographed as a Pingtan sample"
+					width="768" height="1024" loading="lazy">
+				<figcaption><span>PINGTAN · SAMPLE</span><span>A sample photograph from Pingtan</span></figcaption>
+			</figure>
+		</section>
+
+		<section class="lab-section" id="film-lab" aria-labelledby="lab-title">
+			<div class="lab-art" aria-hidden="true">
+				<div class="lab-roll"><img src="images/roll.svg" alt=""><span>H</span></div>
+				<div class="lab-caption">YOUR FILM<br>YOUR FEELING</div>
+			</div>
+			<div class="lab-copy">
+				<p class="eyebrow">03 / The darkroom</p>
+				<h2 id="lab-title">Make a look<br><em>that feels like yours.</em></h2>
+				<p>In Film Lab, tune tone, color, contrast, grain, and softness. Save your custom preset, then share it with a
+					friend. Horika Pro is required to create and import presets.</p>
+				<div class="lab-tags"><span>Tone</span><span>Color</span><span>Grain</span><span>Softness</span></div>
+				<a class="text-link" href="cards/film-lab/preview.html">Explore Film Lab <span aria-hidden="true">↗</span></a>
 			</div>
 		</section>
 
-		<!-- Features Section -->
-		<section class="features">
-			<div class="container">
-				<h2 class="section-title">Core experiences</h2>
-				<div class="feature-grid">
-					<article class="feature-card">
-						<div class="feature-icon">🎞</div>
-						<h3 class="feature-title">Thumb advance & randomness</h3>
-						<p class="feature-desc">
-							Advance the film with your thumb — a tiny ritual that recreates the tactile feel of physically winding the
-							roll. Every shutter press is a small random experiment.
-						</p>
-					</article>
-
-					<article class="feature-card">
-						<div class="feature-icon">✨</div>
-						<h3 class="feature-title">Toy camera texture</h3>
-						<p class="feature-desc">
-							Layered light leaks, vignetting, grain, scratches, color shifts, and film borders. Authentic toy camera
-							character in every shot.
-						</p>
-					</article>
-
-					<article class="feature-card">
-						<div class="feature-icon">🎨</div>
-						<h3 class="feature-title">16+ films</h3>
-						<p class="feature-desc">
-							Normal, Pro, Rare, and Seasonal films. Each with distinct visual character: from dreamy purples to warm
-							golds to cool teals.
-						</p>
-					</article>
-
-					<article class="feature-card">
-						<div class="feature-icon">📐</div>
-						<h3 class="feature-title">Multiple frame formats</h3>
-						<p class="feature-desc">
-							Simulate common 120 format frame sizes: 6×6 square, 6×4.5 panoramic, and wide format. Each feels
-							different.
-						</p>
-					</article>
-
-					<article class="feature-card">
-						<div class="feature-icon">🔧</div>
-						<h3 class="feature-title">Film Lab</h3>
-						<p class="feature-desc">
-							Create, import, and manage your own custom films. Design your own film presets with total creative
-							control.
-						</p>
-					</article>
-
-					<article class="feature-card">
-						<div class="feature-icon">📷</div>
-						<h3 class="feature-title">Holka mode</h3>
-						<p class="feature-desc">
-							Built-in Holka mode for a capture experience closer to a real toy camera. Also features multi-exposure and
-							lens filter simulations.
-						</p>
-					</article>
-				</div>
+		<section class="holka-section" aria-labelledby="holka-title">
+			<div class="holka-mark"><img src="images/horika.avif" alt="" width="112" height="112"></div>
+			<div>
+				<p class="eyebrow">04 / A different camera</p>
+				<h2 id="holka-title">Meet <em>Holka</em> mode.</h2>
+				<p>A tactile, medium-format-inspired way to shoot, with a film advancer, multi-exposure, and lens filter
+					options.</p>
 			</div>
+			<a class="holka-link" href="https://apps.apple.com/us/app/horika/id6746124840" target="_blank" rel="noopener"
+				aria-label="Get Horika on the App Store">Try it in Horika <span aria-hidden="true">↗</span></a>
 		</section>
 
+		<section class="closing-section" aria-labelledby="closing-title">
+			<p class="eyebrow">Your next frame is waiting</p>
+			<h2 id="closing-title">Perfectly<br><em>imperfect.</em></h2>
+			<a class="primary-cta" href="https://apps.apple.com/us/app/horika/id6746124840" target="_blank" rel="noopener">
+				<span>Download on the App Store</span><span class="cta-arrow" aria-hidden="true">↗</span>
+			</a>
+			<p class="availability">Free to download · Offers In-App Purchases · iPhone</p>
+		</section>
 	</main>
 
-	<!-- Footer -->
-	<footer class="footer">
-		<div class="container">
-			<nav class="footer-nav">
-				<a href="privacy.html" class="footer-link">Privacy Policy</a>
-				<span class="footer-sep">•</span>
-				<a href="tos.html" class="footer-link">Terms of Service</a>
-				<span class="footer-sep">•</span>
-				<a href="https://www.reddit.com/r/Horika/" class="footer-link" target="_blank" rel="noopener">Community</a>
-				<span class="footer-sep">•</span>
-				<a href="https://www.lomography.com/films/871981005-digital-horika-app/photos?order=popular" class="footer-link"
-					target="_blank" rel="noopener">Lomography</a>
-			</nav>
-			<p class="footer-credit">© 2026 <a href="https://omitlens.com" class="footer-link" target="_blank"
-					rel="noopener">OmitLens</a>. Horika is inspired by the joy of analog photography.</p>
-		</div>
+	<footer class="site-footer">
+		<a class="footer-brand" href="index.html">HORIKA</a>
+		<nav class="footer-nav" aria-label="Footer navigation">
+			<a href="privacy.html">Privacy</a><a href="tos.html">Terms</a><a href="cards/">Cards</a>
+			<a href="https://www.reddit.com/r/Horika/" target="_blank" rel="noopener">Community</a>
+			<a href="https://www.lomography.com/films/871981005-digital-horika-app/photos?order=popular" target="_blank"
+				rel="noopener">Lomography</a>
+		</nav>
+		<p>© 2026 <a href="https://omitlens.com" target="_blank" rel="noopener">OmitLens</a>. Inspired by the joy of analog
+			photography.</p>
 	</footer>
-
 </body>
 
 </html>

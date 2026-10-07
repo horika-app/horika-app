@@ -4,18 +4,20 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="description" content="Botan card for Horika. Add this film to library.">
+	<meta name="description" content="Open the Botan film card in Horika and add this special film to your library.">
 	<meta name="robots" content="index, follow">
 	<link rel="canonical" href="https://horika.omitlens.com/cards/botan.html">
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="OmitLens">
-	<meta property="og:title" content="Botan Card - Horika">
-	<meta property="og:description" content="Botan card for Horika. Add this film to library.">
+	<meta property="og:title" content="Botan Film Card — Horika">
+	<meta property="og:description"
+		content="Open the Botan film card in Horika and add this special film to your library.">
 	<meta property="og:url" content="https://horika.omitlens.com/cards/botan.html">
 	<meta property="og:image" content="https://horika.omitlens.com/images/horika.avif">
 	<meta name="twitter:card" content="summary_large_image">
-	<meta name="twitter:title" content="Botan Card - Horika">
-	<meta name="twitter:description" content="Botan card for Horika. Add this film to library.">
+	<meta name="twitter:title" content="Botan Film Card — Horika">
+	<meta name="twitter:description"
+		content="Open the Botan film card in Horika and add this special film to your library.">
 	<meta name="twitter:image" content="https://horika.omitlens.com/images/horika.avif">
 	<script type="application/ld+json">
 	{
@@ -43,12 +45,18 @@
 		]
 	}
 	</script>
-	<title>Botan Card - Horika</title>
-	<link rel="stylesheet" href="style.css">
+	<title>Botan Film Card — Horika</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link
+		href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+		rel="stylesheet">
+	<link rel="stylesheet" href="style.css?v=3">
 </head>
 
 <body class="botan">
 	<nav class="back-nav">
+		<a href="../index.html" class="back-link">Horika Home</a>
 		<a href="index.html" class="back-link">All Cards</a>
 	</nav>
 
@@ -66,7 +74,7 @@
 			<p class="subtitle">Botan</p>
 
 			<button class="action-button" onclick="event.stopPropagation(); openHorikaApp();">
-				Add this film to library
+				Open in Horika
 			</button>
 		</div>
 
@@ -78,7 +86,7 @@
 				<img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
 					alt="Download on the App Store" width="200" height="60">
 			</a>
-			<p class="app-info">Free • Offers In-App Purchases • iOS</p>
+			<p class="app-info">Free to download · Offers In-App Purchases · iPhone</p>
 		</section>
 	</div>
 
@@ -99,11 +107,11 @@
 					window.location.href = customUrl;
 				} else {
 					// For desktop, show an alert or fallback
-					alert('This card would open in the Horika app on a mobile device.\nURL: ' + customUrl);
+					alert('Open this page on an iPhone with Horika installed to add this film.');
 				}
 			} catch (error) {
 				console.log('Custom URL scheme not supported or app not installed');
-				alert('Horika app not found. Please install the Horika app to view this content.');
+				alert('Could not open Horika. Make sure it is installed on your iPhone, then try again.');
 			}
 
 			document.body.removeChild(link);
