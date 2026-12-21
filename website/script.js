@@ -1,189 +1,153 @@
-// ================================================================
-// HORIKA Web - Film Grid & Filtering
-// ================================================================
+// Horika home page interactions: camera styles and scroll reveal.
 
-// Film data - will be loaded from JSON
-let filmsData = [];
-let currentFilter = 'all';
+document.documentElement.classList.add('has-js');
 
-// Initialize on page load
-document.addEventListener('DOMContentLoaded', () => {
-	loadFilms();
-	setupFilters();
-	renderFilms();
-});
+const CAMERA_COLLECTION_COPY = 'Custom artwork designed for every camera type. Switching between cameras and film is now easier. Build your own custom cameras collection!';
 
-/**
- * Load films from JSON data file
- */
-async function loadFilms() {
-	try {
-		const response = await fetch('data/films.json');
-		const data = await response.json();
-		filmsData = data.films;
-	} catch (error) {
-		console.error('Error loading films:', error);
-		// Fallback: render empty state
-		renderFilms();
-	}
-}
-
-/**
- * Setup filter button event listeners
- */
-function setupFilters() {
-	const filterButtons = document.querySelectorAll('.filter-btn');
-
-	filterButtons.forEach(button => {
-		button.addEventListener('click', (e) => {
-			// Update active state
-			filterButtons.forEach(btn => btn.classList.remove('active'));
-			e.target.classList.add('active');
-
-			// Update filter and re-render
-			currentFilter = e.target.dataset.filter;
-			renderFilms();
-		});
-	});
-}
-
-/**
- * Render film grid based on current filter
- */
-function renderFilms() {
-	const filmGrid = document.getElementById('filmGrid');
-
-	if (!filmGrid) return;
-
-	// Filter films
-	const filteredFilms = currentFilter === 'all'
-		? filmsData
-		: filmsData.filter(film => film.type === currentFilter);
-
-	// Generate HTML
-	filmGrid.innerHTML = filteredFilms
-		.map(film => createFilmCard(film))
-		.join('');
-
-	// Add click handlers for film cards
-	setupFilmCards();
-}
-
-/**
- * Create a film card HTML element
- */
-function createFilmCard(film) {
-	return `
-		<div class="film-card" data-film-id="${film.id}">
-			<div class="film-wrapper" style="background-color: ${film.wrapperColor}"></div>
-			<div class="film-name">${escapeHtml(film.name)}</div>
-			<div class="film-type-badge ${film.type}">${getTypeName(film.type)}</div>
-			<p class="film-description">${escapeHtml(film.description)}</p>
-		</div>
-	`;
-}
-
-/**
- * Setup click handlers for film cards (for future modal/detail view)
- */
-function setupFilmCards() {
-	const filmCards = document.querySelectorAll('.film-card');
-
-	filmCards.forEach(card => {
-		card.addEventListener('click', (e) => {
-			const filmId = card.dataset.filmId;
-			const film = filmsData.find(f => f.id === filmId);
-
-			if (film) {
-				// Future: Show film detail modal
-				showFilmDetail(film);
-			}
-		});
-	});
-}
-
-/**
- * Get human-friendly type name
- */
-function getTypeName(type) {
-	const names = {
-		'normal': 'Normal',
-		'pro': 'Pro',
-		'rare': 'Rare',
-		'seasonal': 'Seasonal'
-	};
-	return names[type] || type;
-}
-
-/**
- * Show film detail (currently just logs, can be expanded)
- */
-function showFilmDetail(film) {
-	// Future: Open a modal or detailed view
-	console.log('Film clicked:', film);
-
-	// For now, you could expand this to:
-	// - Show a modal with full film description
-	// - Display film characteristics
-	// - Show sample images
-	// - Allow sharing the film
-}
-
-/**
- * Escape HTML to prevent XSS
- */
-function escapeHtml(text) {
-	const div = document.createElement('div');
-	div.textContent = text;
-	return div.innerHTML;
-}
-
-/**
- * Smooth scroll to section
- */
-function smoothScrollTo(selector) {
-	const element = document.querySelector(selector);
-	if (element) {
-		element.scrollIntoView({ behavior: 'smooth' });
-	}
-}
-
-// ================================================================
-// ANIMATION & INTERACTION ENHANCEMENTS
-// ================================================================
-
-// Animate elements on scroll (optional, can be enhanced)
-const observerOptions = {
-	threshold: 0.1,
-	rootMargin: '0px 0px -50px 0px'
+const FORMAT_ART_VARIANTS = {
+	'6x6': '120',
+	'645': '120',
+	pan: 'pan',
+	wide: 'wide'
 };
 
-const observer = new IntersectionObserver((entries) => {
-	entries.forEach(entry => {
-		if (entry.isIntersecting) {
-			entry.target.style.opacity = '1';
-			entry.target.style.transform = 'translateY(0)';
-		}
+const FORMAT_LABELS = {
+	'6x6': '6×6',
+	'645': '645',
+	pan: 'Pan',
+	wide: 'Wide'
+};
+
+const CAMERA_STYLES = {
+	horika: {
+		color: '#81C7D4',
+		description: CAMERA_COLLECTION_COPY
+	},
+	holka: {
+		color: '#005CAF',
+		description: CAMERA_COLLECTION_COPY
+	},
+	hana: {
+		color: '#E87A90',
+		description: CAMERA_COLLECTION_COPY
+	},
+	banana: {
+		color: '#FBE251',
+		description: CAMERA_COLLECTION_COPY
+	}
+};
+
+function setupFilmFilters() {
+	const chips = document.querySelectorAll('.filter-chip');
+	const cards = document.querySelectorAll('.film-card');
+	if (!chips.length || !cards.length) return;
+
+	chips.forEach((chip) => {
+		chip.addEventListener('click', () => {
+			chips.forEach((item) => {
+				const active = item === chip;
+				item.classList.toggle('is-active', active);
+				item.setAttribute('aria-pressed', String(active));
+			});
+
+			const filter = chip.dataset.filter;
+			cards.forEach((card) => {
+				card.hidden = filter !== 'all' && card.dataset.type !== filter;
+			});
+		});
 	});
-}, observerOptions);
-
-// Observe feature cards and film cards for animation
-document.addEventListener('DOMContentLoaded', () => {
-	const animateElements = document.querySelectorAll('.feature-card, .film-card');
-	animateElements.forEach(el => {
-		el.style.opacity = '0';
-		el.style.transform = 'translateY(20px)';
-		el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-		observer.observe(el);
-	});
-});
-
-// ================================================================
-// PAGE ANALYTICS & TRACKING (optional)
-// ================================================================
-
-// Log page view events for monitoring
-if (window.location.hostname !== 'localhost') {
-	// Add your analytics tracking here if needed
-	// Example: sendAnalytics('page_view', { page: 'horika_landing' });
 }
+
+function setupCameraSwitcher() {
+	const tabs = document.querySelectorAll('.camera-tab');
+	const formats = document.querySelectorAll('.format-chip');
+	const stage = document.getElementById('cameraStage');
+	const art = document.getElementById('cameraArt');
+	const name = document.getElementById('cameraName');
+	const description = document.getElementById('cameraDescription');
+	const label = document.getElementById('cameraArtLabel');
+	if (!tabs.length || !stage || !art) return;
+
+	let flavor = 'horika';
+	let format = '6x6';
+
+	function render() {
+		const style = CAMERA_STYLES[flavor];
+		const artVariant = FORMAT_ART_VARIANTS[format];
+		const formatLabel = FORMAT_LABELS[format];
+		stage.style.setProperty('--flavor-color', style.color);
+		art.classList.add('is-switching');
+
+		window.setTimeout(() => {
+			art.src = `images/cameras/${flavor}-${artVariant}.svg`;
+			art.alt = `Illustration of the ${flavor} camera in ${formatLabel} format`;
+			art.classList.remove('is-switching');
+		}, 140);
+
+		if (name) name.textContent = flavor.charAt(0).toUpperCase() + flavor.slice(1);
+		if (description) description.textContent = style.description;
+		if (label) label.textContent = `${flavor.toUpperCase()} / ${formatLabel.toUpperCase()}`;
+	}
+
+	tabs.forEach((tab) => {
+		tab.addEventListener('click', () => {
+			if (tab.dataset.flavor === flavor) return;
+			flavor = tab.dataset.flavor;
+			tabs.forEach((item) => {
+				const active = item === tab;
+				item.classList.toggle('is-active', active);
+				item.setAttribute('aria-selected', String(active));
+			});
+			render();
+		});
+	});
+
+	formats.forEach((chip) => {
+		chip.addEventListener('click', () => {
+			if (chip.dataset.format === format) return;
+			format = chip.dataset.format;
+			formats.forEach((item) => {
+				const active = item === chip;
+				item.classList.toggle('is-active', active);
+				item.setAttribute('aria-pressed', String(active));
+			});
+			render();
+		});
+	});
+}
+
+function setupReveal() {
+	const items = document.querySelectorAll('.reveal');
+	if (!items.length) return;
+	if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		items.forEach((item) => item.classList.add('is-visible'));
+		return;
+	}
+
+	const observer = new IntersectionObserver((entries) => {
+		entries.forEach((entry) => {
+			if (!entry.isIntersecting) return;
+			entry.target.classList.add('is-visible');
+			observer.unobserve(entry.target);
+		});
+	}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+	items.forEach((item) => observer.observe(item));
+}
+
+function setupImageFallback() {
+	document.addEventListener('error', (event) => {
+		const target = event.target;
+		if (target instanceof HTMLImageElement && !target.dataset.fallbackApplied) {
+			target.dataset.fallbackApplied = 'true';
+			target.style.visibility = 'hidden';
+		}
+	}, true);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+	setupFilmFilters();
+	setupCameraSwitcher();
+	setupReveal();
+	setupImageFallback();
+});
